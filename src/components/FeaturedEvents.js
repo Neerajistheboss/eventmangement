@@ -80,40 +80,23 @@ const FeaturedEvents = () => {
   };
 
   return (
-    <section id="events" ref={ref} className="section-padding bg-gradient-to-br from-luxury-purple-dark to-luxury-black relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-          className="absolute top-10 left-10 w-72 h-72 bg-luxury-gold/5 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-10 right-10 w-96 h-96 bg-luxury-purple/5 rounded-full blur-3xl"
-        />
-      </div>
-
-      <div className="container-custom relative z-10">
+    <section id="events" ref={ref} className="section-padding bg-neutral-50">
+      <div className="container-custom">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-            className="inline-block mb-4"
-          >
-            <Sparkles className="w-8 h-8 text-luxury-gold mx-auto" />
-          </motion.div>
-          <h2 className="text-4xl md:text-5xl font-luxury font-bold text-luxury-cream mb-4">
-            Featured <span className="gold-text-gradient">Events</span>
+          <span className="inline-flex items-center px-4 py-2 rounded-full bg-accent-50 text-accent-700 text-sm font-medium mb-6">
+            <Sparkles className="w-4 h-4 mr-2" />
+            Featured Events
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
+            Our Latest <span className="text-gradient">Events</span>
           </h2>
-          <p className="text-xl text-luxury-cream/70 max-w-2xl mx-auto">
+          <p className="text-xl text-neutral-600 max-w-2xl mx-auto">
             Discover some of our most memorable and spectacular events
           </p>
         </motion.div>
@@ -122,30 +105,30 @@ const FeaturedEvents = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
           className="grid grid-cols-1 lg:grid-cols-3 gap-8"
         >
           {featuredEvents.map((event, index) => (
             <motion.div
               key={event.id}
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-              whileHover={{ y: -10, scale: 1.02 }}
+              transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+              whileHover={{ y: -5 }}
               className="group cursor-pointer"
               onClick={() => openEventModal(event)}
             >
-              <div className="bg-gradient-to-br from-luxury-black to-luxury-purple-dark rounded-2xl overflow-hidden border border-luxury-gold/20 hover:border-luxury-gold/40 transition-all duration-300">
+              <div className="card overflow-hidden">
                 {/* Image */}
-                <div className="relative h-64 overflow-hidden">
+                <div className="relative h-48 overflow-hidden rounded-t-xl">
                   <img
                     src={event.images[0]}
                     alt={event.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                   <div className="absolute top-4 left-4">
-                    <span className="bg-luxury-gold text-luxury-black px-3 py-1 rounded-full text-sm font-semibold">
+                    <span className="bg-accent-500 text-white px-3 py-1 rounded-full text-sm font-medium">
                       {event.category}
                     </span>
                   </div>
@@ -153,24 +136,24 @@ const FeaturedEvents = () => {
 
                 {/* Content */}
                 <div className="p-6">
-                  <h3 className="text-xl font-luxury font-bold text-luxury-cream mb-3">
+                  <h3 className="text-xl font-bold text-neutral-900 mb-3">
                     {event.title}
                   </h3>
-                  <p className="text-luxury-cream/70 mb-4 line-clamp-2">
+                  <p className="text-neutral-600 mb-4 line-clamp-2">
                     {event.description}
                   </p>
 
                   {/* Event Details */}
                   <div className="space-y-2 mb-4">
-                    <div className="flex items-center space-x-2 text-sm text-luxury-cream/60">
+                    <div className="flex items-center space-x-2 text-sm text-neutral-500">
                       <Calendar className="w-4 h-4" />
                       <span>{event.date}</span>
                     </div>
-                    <div className="flex items-center space-x-2 text-sm text-luxury-cream/60">
+                    <div className="flex items-center space-x-2 text-sm text-neutral-500">
                       <MapPin className="w-4 h-4" />
                       <span>{event.location}</span>
                     </div>
-                    <div className="flex items-center space-x-2 text-sm text-luxury-cream/60">
+                    <div className="flex items-center space-x-2 text-sm text-neutral-500">
                       <Users className="w-4 h-4" />
                       <span>{event.guests} guests</span>
                     </div>
@@ -181,7 +164,7 @@ const FeaturedEvents = () => {
                     {event.highlights.slice(0, 2).map((highlight, highlightIndex) => (
                       <span
                         key={highlightIndex}
-                        className="bg-luxury-gold/10 text-luxury-gold px-2 py-1 rounded text-xs"
+                        className="bg-accent-50 text-accent-700 px-2 py-1 rounded text-xs font-medium"
                       >
                         {highlight}
                       </span>
@@ -195,15 +178,15 @@ const FeaturedEvents = () => {
 
         {/* View All Events Button */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
           className="text-center mt-12"
         >
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="border-2 border-luxury-gold text-luxury-gold px-8 py-4 rounded-full font-semibold text-lg hover:bg-luxury-gold hover:text-luxury-black transition-all duration-300"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="btn-secondary"
           >
             View All Events
           </motion.button>
@@ -217,24 +200,24 @@ const FeaturedEvents = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
             onClick={closeEventModal}
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-gradient-to-br from-luxury-black to-luxury-purple-dark rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden"
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="p-6 border-b border-luxury-gold/20 flex justify-between items-start">
+              <div className="p-6 border-b border-neutral-200 flex justify-between items-start">
                 <div>
-                  <h3 className="text-2xl font-luxury font-bold text-luxury-cream mb-2">
+                  <h3 className="text-2xl font-bold text-neutral-900 mb-2">
                     {selectedEvent.title}
                   </h3>
-                  <div className="flex items-center space-x-4 text-sm text-luxury-cream/60">
-                    <span className="bg-luxury-gold text-luxury-black px-3 py-1 rounded-full font-semibold">
+                  <div className="flex items-center space-x-4 text-sm text-neutral-500">
+                    <span className="bg-accent-500 text-white px-3 py-1 rounded-full font-medium">
                       {selectedEvent.category}
                     </span>
                     <span>{selectedEvent.date}</span>
@@ -243,14 +226,14 @@ const FeaturedEvents = () => {
                 </div>
                 <button
                   onClick={closeEventModal}
-                  className="text-luxury-cream hover:text-luxury-gold transition-colors duration-300"
+                  className="text-neutral-400 hover:text-neutral-600 transition-colors duration-200"
                 >
-                  <X size={24} />
+                  <X size={20} />
                 </button>
               </div>
 
               {/* Image Gallery */}
-              <div className="relative h-96">
+              <div className="relative h-80">
                 <img
                   src={selectedEvent.images[currentImageIndex]}
                   alt={selectedEvent.title}
@@ -260,15 +243,15 @@ const FeaturedEvents = () => {
                 {/* Navigation Arrows */}
                 <button
                   onClick={prevImage}
-                  className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition-colors duration-300"
+                  className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 text-neutral-700 p-2 rounded-full hover:bg-white transition-colors duration-200 shadow-lg"
                 >
-                  <ArrowLeft size={20} />
+                  <ArrowLeft size={16} />
                 </button>
                 <button
                   onClick={nextImage}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition-colors duration-300"
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 text-neutral-700 p-2 rounded-full hover:bg-white transition-colors duration-200 shadow-lg"
                 >
-                  <ArrowRight size={20} />
+                  <ArrowRight size={16} />
                 </button>
 
                 {/* Image Indicators */}
@@ -277,8 +260,8 @@ const FeaturedEvents = () => {
                     <button
                       key={index}
                       onClick={() => setCurrentImageIndex(index)}
-                      className={`w-2 h-2 rounded-full transition-colors duration-300 ${
-                        index === currentImageIndex ? 'bg-luxury-gold' : 'bg-white/50'
+                      className={`w-2 h-2 rounded-full transition-colors duration-200 ${
+                        index === currentImageIndex ? 'bg-accent-500' : 'bg-white/50'
                       }`}
                     />
                   ))}
@@ -287,25 +270,25 @@ const FeaturedEvents = () => {
 
               {/* Modal Content */}
               <div className="p-6">
-                <p className="text-luxury-cream/80 mb-6 leading-relaxed">
+                <p className="text-neutral-600 mb-6 leading-relaxed">
                   {selectedEvent.description}
                 </p>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <h4 className="text-luxury-gold font-semibold mb-3">Event Highlights</h4>
+                    <h4 className="text-accent-600 font-semibold mb-3">Event Highlights</h4>
                     <ul className="space-y-2">
                       {selectedEvent.highlights.map((highlight, index) => (
-                        <li key={index} className="flex items-center space-x-2 text-sm text-luxury-cream/70">
-                          <Star className="w-3 h-3 text-luxury-gold flex-shrink-0" />
+                        <li key={index} className="flex items-center space-x-2 text-sm text-neutral-600">
+                          <div className="w-1.5 h-1.5 bg-accent-500 rounded-full flex-shrink-0"></div>
                           <span>{highlight}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="text-luxury-gold font-semibold mb-3">Event Details</h4>
-                    <div className="space-y-2 text-sm text-luxury-cream/70">
+                    <h4 className="text-accent-600 font-semibold mb-3">Event Details</h4>
+                    <div className="space-y-2 text-sm text-neutral-600">
                       <div className="flex items-center space-x-2">
                         <Calendar className="w-4 h-4" />
                         <span>{selectedEvent.date}</span>

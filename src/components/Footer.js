@@ -41,7 +41,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-luxury-black border-t border-luxury-gold/20">
+    <footer className="bg-neutral-900 border-t border-neutral-800">
       <div className="container-custom py-16">
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
@@ -51,13 +51,13 @@ const Footer = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="flex items-center space-x-2 mb-6"
+              className="flex items-center space-x-3 mb-6"
             >
-              <div className="w-10 h-10 bg-luxury-gold rounded-full flex items-center justify-center">
-                <span className="text-luxury-black font-luxury font-bold text-lg">L</span>
+              <div className="w-8 h-8 bg-accent-500 rounded-lg flex items-center justify-center">
+                <span className="text-white font-semibold text-sm">E</span>
               </div>
-              <span className="text-luxury-gold font-luxury font-bold text-xl">
-                Luxury Events
+              <span className="text-white font-semibold text-lg">
+                EventMangement
               </span>
             </motion.div>
             
@@ -65,10 +65,10 @@ const Footer = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-luxury-cream/70 mb-6 leading-relaxed"
+              className="text-neutral-400 mb-6 leading-relaxed"
             >
-              Crafting iconic moments for icons. We specialize in creating extraordinary 
-              experiences that define luxury and leave lasting impressions.
+              Creating unforgettable experiences that leave lasting impressions. 
+              We specialize in crafting extraordinary events with precision and style.
             </motion.p>
 
             {/* Contact Info */}
@@ -78,16 +78,16 @@ const Footer = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="space-y-3"
             >
-              <div className="flex items-center space-x-3 text-luxury-cream/70">
-                <Mail className="w-4 h-4 text-luxury-gold" />
-                <span>hello@luxuryevents.com</span>
+              <div className="flex items-center space-x-3 text-neutral-400">
+                <Mail className="w-4 h-4 text-accent-500" />
+                <span>hello@eventmangement.com</span>
               </div>
-              <div className="flex items-center space-x-3 text-luxury-cream/70">
-                <Phone className="w-4 h-4 text-luxury-gold" />
+              <div className="flex items-center space-x-3 text-neutral-400">
+                <Phone className="w-4 h-4 text-accent-500" />
                 <span>+1 (555) 123-4567</span>
               </div>
-              <div className="flex items-center space-x-3 text-luxury-cream/70">
-                <MapPin className="w-4 h-4 text-luxury-gold" />
+              <div className="flex items-center space-x-3 text-neutral-400">
+                <MapPin className="w-4 h-4 text-accent-500" />
                 <span>Beverly Hills, CA</span>
               </div>
             </motion.div>
@@ -99,7 +99,7 @@ const Footer = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <h3 className="text-lg font-luxury font-bold text-luxury-cream mb-4">
+            <h3 className="text-lg font-semibold text-white mb-4">
               Services
             </h3>
             <ul className="space-y-2">
@@ -107,7 +107,7 @@ const Footer = () => {
                 <li key={index}>
                   <button
                     onClick={() => scrollToSection(link.href.replace('#', ''))}
-                    className="text-luxury-cream/70 hover:text-luxury-gold transition-colors duration-300 text-sm"
+                    className="text-neutral-400 hover:text-accent-500 transition-colors duration-200 text-sm"
                   >
                     {link.name}
                   </button>
@@ -122,7 +122,7 @@ const Footer = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <h3 className="text-lg font-luxury font-bold text-luxury-cream mb-4">
+            <h3 className="text-lg font-semibold text-white mb-4">
               Company
             </h3>
             <ul className="space-y-2">
@@ -130,7 +130,7 @@ const Footer = () => {
                 <li key={index}>
                   <button
                     onClick={() => scrollToSection(link.href.replace('#', ''))}
-                    className="text-luxury-cream/70 hover:text-luxury-gold transition-colors duration-300 text-sm"
+                    className="text-neutral-400 hover:text-accent-500 transition-colors duration-200 text-sm"
                   >
                     {link.name}
                   </button>
@@ -145,7 +145,7 @@ const Footer = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
           >
-            <h3 className="text-lg font-luxury font-bold text-luxury-cream mb-4">
+            <h3 className="text-lg font-semibold text-white mb-4">
               Support
             </h3>
             <ul className="space-y-2">
@@ -153,7 +153,7 @@ const Footer = () => {
                 <li key={index}>
                   <button
                     onClick={() => scrollToSection(link.href.replace('#', ''))}
-                    className="text-luxury-cream/70 hover:text-luxury-gold transition-colors duration-300 text-sm"
+                    className="text-neutral-400 hover:text-accent-500 transition-colors duration-200 text-sm"
                   >
                     {link.name}
                   </button>
@@ -164,16 +164,16 @@ const Footer = () => {
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-luxury-gold/20 pt-8">
+        <div className="border-t border-neutral-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             {/* Copyright */}
             <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.6 }}
-              className="text-luxury-cream/60 text-sm"
+              className="text-neutral-500 text-sm"
             >
-              © {currentYear} Luxury Events. All rights reserved.
+              © {currentYear} EventMangement. All rights reserved.
             </motion.p>
 
             {/* Social Links */}
@@ -181,18 +181,18 @@ const Footer = () => {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex items-center space-x-4"
+              className="flex items-center space-x-3"
             >
               {socialLinks.map((social, index) => (
                 <motion.a
                   key={index}
                   href={social.href}
-                  whileHover={{ scale: 1.1, y: -2 }}
+                  whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-10 h-10 bg-luxury-gold/10 hover:bg-luxury-gold/20 rounded-full flex items-center justify-center text-luxury-gold transition-colors duration-300"
+                  className="w-8 h-8 bg-neutral-800 hover:bg-accent-500 rounded-lg flex items-center justify-center text-neutral-400 hover:text-white transition-all duration-200"
                   aria-label={social.label}
                 >
-                  <social.icon className="w-5 h-5" />
+                  <social.icon className="w-4 h-4" />
                 </motion.a>
               ))}
             </motion.div>
@@ -206,14 +206,14 @@ const Footer = () => {
             className="mt-8 text-center"
           >
             <div className="flex items-center justify-center space-x-2 mb-4">
-              <Sparkles className="w-4 h-4 text-luxury-gold" />
-              <span className="text-luxury-gold font-medium text-sm">
-                Crafting Iconic Moments for Icons
+              <Sparkles className="w-4 h-4 text-accent-500" />
+              <span className="text-accent-500 font-medium text-sm">
+                Creating Unforgettable Experiences
               </span>
-              <Sparkles className="w-4 h-4 text-luxury-gold" />
+              <Sparkles className="w-4 h-4 text-accent-500" />
             </div>
-            <p className="text-luxury-cream/50 text-xs">
-              Luxury Events is a premier event planning company specializing in high-end celebrity events, 
+            <p className="text-neutral-500 text-xs">
+              EventMangement is a premier event planning company specializing in high-end events, 
               exclusive parties, and unforgettable experiences.
             </p>
           </motion.div>

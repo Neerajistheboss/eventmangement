@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star, Sparkles } from 'lucide-react';
+import { ArrowRight, Calendar, Users, Star } from 'lucide-react';
 
 const Hero = () => {
   const scrollToContact = () => {
@@ -11,94 +11,68 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background with gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-luxury-black via-luxury-purple to-luxury-gold">
-        <div className="absolute inset-0 bg-black/40"></div>
-      </div>
-      
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute -top-40 -right-40 w-80 h-80 bg-luxury-gold/10 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute -bottom-40 -left-40 w-96 h-96 bg-luxury-purple/10 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{ y: [0, -20, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/4 left-1/4 w-4 h-4 bg-luxury-gold rounded-full"
-        />
-        <motion.div
-          animate={{ y: [0, 20, 0] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-3/4 right-1/3 w-3 h-3 bg-luxury-gold rounded-full"
-        />
+    <section id="home" className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-neutral-50 to-white">
+      {/* Subtle background pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-20 left-20 w-32 h-32 bg-accent-500 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-20 w-40 h-40 bg-accent-400 rounded-full blur-3xl"></div>
       </div>
 
       {/* Content */}
       <div className="container-custom relative z-10 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="mb-6"
+          transition={{ duration: 0.6 }}
+          className="mb-8"
         >
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-            className="inline-block mb-4"
-          >
-            <Sparkles className="w-8 h-8 text-luxury-gold mx-auto" />
-          </motion.div>
-          <p className="text-luxury-gold font-medium text-lg mb-2">Welcome to Luxury Events</p>
+          <span className="inline-flex items-center px-4 py-2 rounded-full bg-accent-50 text-accent-700 text-sm font-medium mb-6">
+            <Calendar className="w-4 h-4 mr-2" />
+            Professional Event Management
+          </span>
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-4xl md:text-6xl lg:text-7xl font-luxury font-bold text-luxury-cream mb-6 leading-tight"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-4xl md:text-6xl lg:text-7xl font-bold text-neutral-900 mb-6 leading-tight text-balance"
         >
-          Crafting Iconic
-          <span className="block gold-text-gradient">Moments for Icons</span>
+          Creating
+          <span className="block text-gradient">Unforgettable</span>
+          Experiences
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-xl md:text-2xl text-luxury-cream/80 mb-8 max-w-3xl mx-auto leading-relaxed"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-xl text-neutral-600 mb-10 max-w-2xl mx-auto leading-relaxed"
         >
-          From star-studded birthdays to unforgettable song launches, we create extraordinary experiences that define luxury.
+          From intimate gatherings to grand celebrations, we craft extraordinary events that leave lasting impressions and create meaningful connections.
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
         >
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={scrollToContact}
-            className="bg-luxury-gold text-luxury-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-luxury-gold-light transition-all duration-300 flex items-center space-x-2 group"
+            className="btn-primary flex items-center space-x-2 group"
           >
-            <span>Book Your Event</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+            <span>Start Planning</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </motion.button>
           
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => document.getElementById('events').scrollIntoView({ behavior: 'smooth' })}
-            className="border-2 border-luxury-gold text-luxury-gold px-8 py-4 rounded-full font-semibold text-lg hover:bg-luxury-gold hover:text-luxury-black transition-all duration-300"
+            className="btn-secondary"
           >
             View Our Work
           </motion.button>
@@ -106,22 +80,22 @@ const Hero = () => {
 
         {/* Stats */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
           className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-2xl mx-auto"
         >
           <div className="text-center">
-            <div className="text-3xl font-bold text-luxury-gold mb-2">500+</div>
-            <div className="text-luxury-cream/70">Events Organized</div>
+            <div className="text-3xl font-bold text-accent-600 mb-2">500+</div>
+            <div className="text-neutral-600 text-sm">Events Organized</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-luxury-gold mb-2">100+</div>
-            <div className="text-luxury-cream/70">Celebrity Clients</div>
+            <div className="text-3xl font-bold text-accent-600 mb-2">100+</div>
+            <div className="text-neutral-600 text-sm">Happy Clients</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-luxury-gold mb-2">5★</div>
-            <div className="text-luxury-cream/70">Average Rating</div>
+            <div className="text-3xl font-bold text-accent-600 mb-2">5★</div>
+            <div className="text-neutral-600 text-sm">Average Rating</div>
           </div>
         </motion.div>
 
@@ -129,18 +103,18 @@ const Hero = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.2 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
           className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
         >
           <motion.div
-            animate={{ y: [0, 10, 0] }}
+            animate={{ y: [0, 8, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-6 h-10 border-2 border-luxury-gold rounded-full flex justify-center"
+            className="w-6 h-10 border-2 border-neutral-300 rounded-full flex justify-center"
           >
             <motion.div
               animate={{ y: [0, 12, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="w-1 h-3 bg-luxury-gold rounded-full mt-2"
+              className="w-1 h-3 bg-neutral-400 rounded-full mt-2"
             />
           </motion.div>
         </motion.div>

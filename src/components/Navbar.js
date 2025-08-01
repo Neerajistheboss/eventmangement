@@ -8,7 +8,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -37,22 +37,22 @@ const Navbar = () => {
       animate={{ y: 0 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-luxury-black/95 backdrop-blur-md border-b border-luxury-gold/20'
+          ? 'bg-white/95 backdrop-blur-md border-b border-neutral-100 shadow-sm'
           : 'bg-transparent'
       }`}
     >
       <div className="container-custom">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center space-x-2"
+            whileHover={{ scale: 1.02 }}
+            className="flex items-center space-x-3"
           >
-            <div className="w-10 h-10 bg-luxury-gold rounded-full flex items-center justify-center">
-              <span className="text-luxury-black font-luxury font-bold text-lg">L</span>
+            <div className="w-8 h-8 bg-accent-500 rounded-lg flex items-center justify-center">
+              <span className="text-white font-semibold text-sm">E</span>
             </div>
-            <span className="text-luxury-gold font-luxury font-bold text-xl">
-              Luxury Events
+            <span className="text-neutral-900 font-semibold text-lg">
+              EventMangement
             </span>
           </motion.div>
 
@@ -61,21 +61,19 @@ const Navbar = () => {
             {navItems.map((item) => (
               <motion.button
                 key={item.name}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.02 }}
                 onClick={() => scrollToSection(item.id)}
-                className="text-luxury-cream hover:text-luxury-gold transition-colors duration-300 font-medium"
+                className="text-neutral-600 hover:text-neutral-900 transition-colors duration-200 font-medium text-sm"
               >
                 {item.name}
               </motion.button>
             ))}
             <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02 }}
               onClick={() => scrollToSection('contact')}
-              className="bg-luxury-gold text-luxury-black px-6 py-2 rounded-full font-semibold hover:bg-luxury-gold-light transition-colors duration-300"
+              className="btn-primary text-sm"
             >
-              Book Now
+              Get Started
             </motion.button>
           </div>
 
@@ -83,35 +81,35 @@ const Navbar = () => {
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-luxury-cream hover:text-luxury-gold transition-colors duration-300"
+            className="md:hidden text-neutral-600 hover:text-neutral-900 transition-colors duration-200"
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </motion.button>
         </div>
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="md:hidden py-4 border-t border-luxury-gold/20"
+            exit={{ opacity: 0, y: -10 }}
+            className="md:hidden py-4 border-t border-neutral-100 bg-white"
           >
-            <div className="flex flex-col space-y-4">
+            <div className="flex flex-col space-y-3">
               {navItems.map((item) => (
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.id)}
-                  className="text-luxury-cream hover:text-luxury-gold transition-colors duration-300 font-medium text-left"
+                  className="text-neutral-600 hover:text-neutral-900 transition-colors duration-200 font-medium text-left py-2"
                 >
                   {item.name}
                 </button>
               ))}
               <button
                 onClick={() => scrollToSection('contact')}
-                className="bg-luxury-gold text-luxury-black px-6 py-2 rounded-full font-semibold hover:bg-luxury-gold-light transition-colors duration-300 w-fit"
+                className="btn-primary w-fit"
               >
-                Book Now
+                Get Started
               </button>
             </div>
           </motion.div>

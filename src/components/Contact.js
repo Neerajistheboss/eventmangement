@@ -32,8 +32,6 @@ const Contact = () => {
     setIsSubmitting(true);
     
     try {
-     
-
       // EmailJS configuration - matching your template variables
       const templateParams = {
         name: formData.name,
@@ -86,7 +84,7 @@ const Contact = () => {
     {
       icon: Mail,
       title: "Email Us",
-      details: "hello@luxuryevents.com",
+      details: "hello@eventmangement.com",
       description: "Get in touch for inquiries"
     },
     {
@@ -104,40 +102,23 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" ref={ref} className="section-padding bg-gradient-to-br from-luxury-purple-dark to-luxury-black relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          className="absolute top-20 left-20 w-80 h-80 bg-luxury-gold/5 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-20 right-20 w-96 h-96 bg-luxury-purple/5 rounded-full blur-3xl"
-        />
-      </div>
-
-      <div className="container-custom relative z-10">
+    <section id="contact" ref={ref} className="section-padding bg-neutral-50">
+      <div className="container-custom">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-            className="inline-block mb-4"
-          >
-            <Sparkles className="w-8 h-8 text-luxury-gold mx-auto" />
-          </motion.div>
-          <h2 className="text-4xl md:text-5xl font-luxury font-bold text-luxury-cream mb-4">
-            Get in <span className="gold-text-gradient">Touch</span>
+          <span className="inline-flex items-center px-4 py-2 rounded-full bg-accent-50 text-accent-700 text-sm font-medium mb-6">
+            <Sparkles className="w-4 h-4 mr-2" />
+            Get In Touch
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
+            Let's Create <span className="text-gradient">Together</span>
           </h2>
-          <p className="text-xl text-luxury-cream/70 max-w-2xl mx-auto">
+          <p className="text-xl text-neutral-600 max-w-2xl mx-auto">
             Ready to create your next extraordinary event? Let's start planning together.
           </p>
         </motion.div>
@@ -145,15 +126,15 @@ const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Information */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="text-2xl font-luxury font-bold text-luxury-cream mb-8">
+            <h3 className="text-2xl font-bold text-neutral-900 mb-6">
               Let's Create Something Extraordinary
             </h3>
-            <p className="text-luxury-cream/70 mb-8 leading-relaxed">
-              Our team of luxury event specialists is ready to transform your vision into reality. 
+            <p className="text-neutral-600 mb-8 leading-relaxed">
+              Our team of event specialists is ready to transform your vision into reality. 
               From intimate gatherings to grand celebrations, we handle every detail with precision and style.
             </p>
 
@@ -164,20 +145,20 @@ const Contact = () => {
                   key={info.title}
                   initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
+                  transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
                   className="flex items-start space-x-4"
                 >
-                  <div className="w-12 h-12 bg-gradient-to-br from-luxury-gold to-luxury-gold-dark rounded-xl flex items-center justify-center flex-shrink-0">
-                    <info.icon className="w-6 h-6 text-luxury-black" />
+                  <div className="w-12 h-12 bg-accent-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <info.icon className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-semibold text-luxury-cream mb-1">
+                    <h4 className="text-lg font-semibold text-neutral-900 mb-1">
                       {info.title}
                     </h4>
-                    <p className="text-luxury-gold font-medium mb-1">
+                    <p className="text-accent-600 font-medium mb-1">
                       {info.details}
                     </p>
-                    <p className="text-luxury-cream/60 text-sm">
+                    <p className="text-neutral-500 text-sm">
                       {info.description}
                     </p>
                   </div>
@@ -189,34 +170,49 @@ const Contact = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.8 }}
-              className="mt-8 p-6 bg-gradient-to-br from-luxury-black to-luxury-purple-dark rounded-2xl border border-luxury-gold/20"
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="mt-8 card"
             >
-              <h4 className="text-lg font-semibold text-luxury-cream mb-3">
-                Why Choose Luxury Events?
+              <h4 className="text-lg font-semibold text-neutral-900 mb-3">
+                Why Choose EventMangement?
               </h4>
-              <ul className="space-y-2 text-sm text-luxury-cream/70">
-                <li>• Exclusive access to premium venues</li>
-                <li>• Celebrity-grade security and privacy</li>
-                <li>• Custom design and theming</li>
-                <li>• 24/7 dedicated event coordination</li>
-                <li>• Post-event support and follow-up</li>
+              <ul className="space-y-2 text-sm text-neutral-600">
+                <li className="flex items-center space-x-2">
+                  <div className="w-1.5 h-1.5 bg-accent-500 rounded-full"></div>
+                  <span>Exclusive access to premium venues</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <div className="w-1.5 h-1.5 bg-accent-500 rounded-full"></div>
+                  <span>Professional security and privacy</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <div className="w-1.5 h-1.5 bg-accent-500 rounded-full"></div>
+                  <span>Custom design and theming</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <div className="w-1.5 h-1.5 bg-accent-500 rounded-full"></div>
+                  <span>24/7 dedicated event coordination</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <div className="w-1.5 h-1.5 bg-accent-500 rounded-full"></div>
+                  <span>Post-event support and follow-up</span>
+                </li>
               </ul>
             </motion.div>
           </motion.div>
 
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="bg-gradient-to-br from-luxury-black to-luxury-purple-dark rounded-2xl p-8 border border-luxury-gold/20"
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="card p-8"
           >
             {!isSubmitted ? (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="name" className="block text-luxury-cream font-medium mb-2">
+                    <label htmlFor="name" className="block text-neutral-700 font-medium mb-2">
                       Full Name *
                     </label>
                     <input
@@ -226,12 +222,12 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-luxury-black/50 border border-luxury-gold/20 rounded-lg text-luxury-cream placeholder-luxury-cream/50 focus:border-luxury-gold focus:outline-none transition-colors duration-300"
+                      className="w-full px-4 py-3 bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder-neutral-400 focus:border-accent-500 focus:outline-none transition-colors duration-200"
                       placeholder="Enter your full name"
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-luxury-cream font-medium mb-2">
+                    <label htmlFor="email" className="block text-neutral-700 font-medium mb-2">
                       Email Address *
                     </label>
                     <input
@@ -241,7 +237,7 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-luxury-black/50 border border-luxury-gold/20 rounded-lg text-luxury-cream placeholder-luxury-cream/50 focus:border-luxury-gold focus:outline-none transition-colors duration-300"
+                      className="w-full px-4 py-3 bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder-neutral-400 focus:border-accent-500 focus:outline-none transition-colors duration-200"
                       placeholder="Enter your email"
                     />
                   </div>
@@ -249,7 +245,7 @@ const Contact = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="phone" className="block text-luxury-cream font-medium mb-2">
+                    <label htmlFor="phone" className="block text-neutral-700 font-medium mb-2">
                       Phone Number
                     </label>
                     <input
@@ -258,12 +254,12 @@ const Contact = () => {
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-luxury-black/50 border border-luxury-gold/20 rounded-lg text-luxury-cream placeholder-luxury-cream/50 focus:border-luxury-gold focus:outline-none transition-colors duration-300"
+                      className="w-full px-4 py-3 bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder-neutral-400 focus:border-accent-500 focus:outline-none transition-colors duration-200"
                       placeholder="Enter your phone number"
                     />
                   </div>
                   <div>
-                    <label htmlFor="eventType" className="block text-luxury-cream font-medium mb-2">
+                    <label htmlFor="eventType" className="block text-neutral-700 font-medium mb-2">
                       Event Type *
                     </label>
                     <select
@@ -272,7 +268,7 @@ const Contact = () => {
                       value={formData.eventType}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-luxury-black/50 border border-luxury-gold/20 rounded-lg text-luxury-cream focus:border-luxury-gold focus:outline-none transition-colors duration-300"
+                      className="w-full px-4 py-3 bg-white border border-neutral-200 rounded-lg text-neutral-900 focus:border-accent-500 focus:outline-none transition-colors duration-200"
                     >
                       <option value="">Select event type</option>
                       <option value="birthday">Birthday Party</option>
@@ -285,7 +281,7 @@ const Contact = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="eventDate" className="block text-luxury-cream font-medium mb-2">
+                    <label htmlFor="eventDate" className="block text-neutral-700 font-medium mb-2">
                       Event Date
                     </label>
                     <input
@@ -294,11 +290,11 @@ const Contact = () => {
                       name="eventDate"
                       value={formData.eventDate}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-luxury-black/50 border border-luxury-gold/20 rounded-lg text-luxury-cream focus:border-luxury-gold focus:outline-none transition-colors duration-300"
+                      className="w-full px-4 py-3 bg-white border border-neutral-200 rounded-lg text-neutral-900 focus:border-accent-500 focus:outline-none transition-colors duration-200"
                     />
                   </div>
                   <div>
-                    <label htmlFor="guestCount" className="block text-luxury-cream font-medium mb-2">
+                    <label htmlFor="guestCount" className="block text-neutral-700 font-medium mb-2">
                       Expected Guests
                     </label>
                     <input
@@ -307,14 +303,14 @@ const Contact = () => {
                       name="guestCount"
                       value={formData.guestCount}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-luxury-black/50 border border-luxury-gold/20 rounded-lg text-luxury-cream placeholder-luxury-cream/50 focus:border-luxury-gold focus:outline-none transition-colors duration-300"
+                      className="w-full px-4 py-3 bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder-neutral-400 focus:border-accent-500 focus:outline-none transition-colors duration-200"
                       placeholder="Number of guests"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-luxury-cream font-medium mb-2">
+                  <label htmlFor="message" className="block text-neutral-700 font-medium mb-2">
                     Event Details *
                   </label>
                   <textarea
@@ -324,7 +320,7 @@ const Contact = () => {
                     onChange={handleInputChange}
                     required
                     rows={4}
-                    className="w-full px-4 py-3 bg-luxury-black/50 border border-luxury-gold/20 rounded-lg text-luxury-cream placeholder-luxury-cream/50 focus:border-luxury-gold focus:outline-none transition-colors duration-300 resize-none"
+                    className="w-full px-4 py-3 bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder-neutral-400 focus:border-accent-500 focus:outline-none transition-colors duration-200 resize-none"
                     placeholder="Tell us about your event vision, requirements, and any special requests..."
                   />
                 </div>
@@ -334,11 +330,11 @@ const Contact = () => {
                   disabled={isSubmitting}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full bg-luxury-gold text-luxury-black py-4 rounded-lg font-semibold text-lg hover:bg-luxury-gold-light transition-colors duration-300 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full btn-primary flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
-                      <div className="w-5 h-5 border-2 border-luxury-black border-t-transparent rounded-full animate-spin" />
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       <span>Sending...</span>
                     </>
                   ) : (
@@ -351,15 +347,15 @@ const Contact = () => {
               </form>
             ) : (
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="text-center py-12"
               >
-                <CheckCircle className="w-16 h-16 text-luxury-gold mx-auto mb-4" />
-                <h3 className="text-2xl font-luxury font-bold text-luxury-cream mb-2">
+                <CheckCircle className="w-16 h-16 text-accent-500 mx-auto mb-4" />
+                <h3 className="text-2xl font-bold text-neutral-900 mb-2">
                   Message Sent Successfully!
                 </h3>
-                <p className="text-luxury-cream/70">
+                <p className="text-neutral-600">
                   Thank you for reaching out. Our team will get back to you within 24 hours.
                 </p>
               </motion.div>
